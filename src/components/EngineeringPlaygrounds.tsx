@@ -71,7 +71,7 @@ const EngineeringPlaygrounds: React.FC = () => {
   };
 
   useEffect(() => {
-    if (cicdEndRef.current) {
+    if (cicdEndRef.current && cicdLogs.length > 0) {
       cicdEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [cicdLogs]);
