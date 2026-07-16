@@ -21,7 +21,7 @@ const EngineeringPlaygrounds: React.FC = () => {
   const [cicdState, setCicdState] = useState<'idle' | 'running' | 'success'>('idle');
   const [cicdLogs, setCicdLogs] = useState<LogLine[]>([]);
   const [cicdProgress, setCicdProgress] = useState(0);
-  const cicdEndRef = useRef<HTMLDivElement>(null);
+  const cicdContainerRef = useRef<HTMLDivElement>(null);
 
   const cicdPipelineLogs: LogLine[] = [
     { text: 'nagendra:~$ ./run-prod-deploy-pipeline.sh', type: 'command', delay: 300 },
@@ -71,8 +71,11 @@ const EngineeringPlaygrounds: React.FC = () => {
   };
 
   useEffect(() => {
-    if (cicdEndRef.current && cicdLogs.length > 0) {
-      cicdEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (cicdContainerRef.current && cicdLogs.length > 0) {
+      cicdContainerRef.current.scrollTo({
+        top: cicdContainerRef.current.scrollHeight,
+        behavior: 'smooth'
+      });
     }
   }, [cicdLogs]);
 
@@ -230,29 +233,29 @@ const EngineeringPlaygrounds: React.FC = () => {
         {activePlayground === 'cicd' && (
           <div className="max-w-4xl mx-auto">
             {/* Terminal controls */}
-            <div className="flex justify-between items-center bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm mb-6">
-              <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1.5 text-xs text-slate-550 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-3 py-1 rounded-lg">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm mb-6">
+              <div className="flex items-center justify-center sm:justify-start gap-3 w-full sm:w-auto">
+                <span className="flex items-center gap-1.5 text-xs text-slate-550 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-3 py-1.5 rounded-lg">
                   <GitBranch size={13} className="text-blue-500" /> main
                 </span>
-                <span className="flex items-center gap-1.5 text-xs text-slate-550 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-3 py-1 rounded-lg">
+                <span className="flex items-center gap-1.5 text-xs text-slate-550 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-3 py-1.5 rounded-lg">
                   <Activity size={13} className="text-emerald-500 animate-pulse" /> EKS
                 </span>
               </div>
-              <div className="flex gap-2">
+              <div className="flex items-center justify-center sm:justify-end gap-2 w-full sm:w-auto">
                 {cicdState !== 'running' ? (
                   <button
                     onClick={triggerCicd}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold rounded-xl shadow active:scale-95 transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold rounded-xl shadow active:scale-95 transition-all whitespace-nowrap"
                   >
                     <Play size={13} /> Run Pipeline
                   </button>
                 ) : (
-                  <span className="text-xs text-blue-500 animate-pulse font-bold">Deploying Release...</span>
+                  <span className="text-xs text-blue-500 animate-pulse font-bold px-2 py-2">Deploying Release...</span>
                 )}
                 <button
                   onClick={() => { setCicdLogs([]); setCicdState('idle'); setCicdProgress(0); }}
-                  className="px-3 py-2 border border-slate-205 dark:border-slate-800 rounded-xl text-xs hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-550 dark:text-slate-400"
+                  className="px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-xl text-xs hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-550 dark:text-slate-400 whitespace-nowrap"
                 >
                   Clear
                 </button>
@@ -270,7 +273,7 @@ const EngineeringPlaygrounds: React.FC = () => {
                 <span>devops-pipeline-runner@nagendra-core</span>
                 <span>Bash v5.1</span>
               </div>
-              <div className="p-5 font-mono text-xs text-slate-350 min-h-[320px] max-h-[420px] overflow-y-auto space-y-1.5 flex flex-col justify-start">
+              <div ref={cicdContainerRef} className="p-5 font-mono text-xs text-slate-350 min-h-[320px] max-h-[420px] overflow-y-auto space-y-1.5 flex flex-col justify-start">
                 {cicdLogs.length === 0 && (
                   <div className="text-slate-500 text-center h-48 flex flex-col items-center justify-center">
                     <Terminal size={32} className="mb-2 animate-bounce" />
@@ -288,7 +291,6 @@ const EngineeringPlaygrounds: React.FC = () => {
                     <CheckCircle size={16} /> Production Helm release is healthy and active!
                   </div>
                 )}
-                <div ref={cicdEndRef} />
               </div>
             </div>
           </div>

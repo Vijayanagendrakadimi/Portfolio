@@ -6,10 +6,10 @@ import resume from '../assets/VijayaNagendra_Resume.pdf';
 
 const Hero: React.FC = () => {
   const roles = [
-    'Cloud & AI Platform Engineer',
-    'Full Stack Software Engineer',
-    'DevOps & CI/CD Specialist',
-    'Enterprise AI & RAG Builder'
+    'Cloud & AI Platforms',
+    'Full Stack Applications',
+    'DevOps & CI/CD Pipelines',
+    'Enterprise AI & RAG Solutions'
   ];
 
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
@@ -87,7 +87,7 @@ const Hero: React.FC = () => {
             {/* Typing Role Animation */}
             <div className="h-10 md:h-12 flex items-center mb-6">
               <span className="text-xl md:text-2xl lg:text-3xl font-semibold text-slate-700 dark:text-slate-200">
-                I build and secure{' '}
+                I build and Secure{' '}
                 <span className="text-blue-500 dark:text-blue-400 border-r-2 border-blue-500 dark:border-blue-400 pr-1 animate-pulse">
                   {currentText}
                 </span>
